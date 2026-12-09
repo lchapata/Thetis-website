@@ -1,59 +1,97 @@
-const bookingForm = document.querySelector('#partner-booking-form');
-const dateInput = document.querySelector('#session-date');
-const locationSelect = document.querySelector('#session-location');
-const locationDetailsField = document.querySelector('#location-details-field');
-const locationDetailsInput = document.querySelector('#location-details');
+const calendlyScriptUrl = 'https://assets.calendly.com/assets/external/widget.js';
+const calendlyStyleUrl = 'https://assets.calendly.com/assets/external/widget.css';
+let calendlyWidgetPromise;
 
-// Disallow selecting a date in the past, using the visitor's local date.
-if (dateInput) {
-  const localToday = new Date();
-  localToday.setMinutes(localToday.getMinutes() - localToday.getTimezoneOffset());
-  dateInput.min = localToday.toISOString().slice(0, 10);
+function isCalendlyUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' &&
+      (url.hostname === 'calendly.com' || url.hostname.endsWith('.calendly.com'));
+  } catch {
+    return false;
+  }
 }
 
-function updateLocationDetails() {
-  if (!locationSelect || !locationDetailsField || !locationDetailsInput) return;
+function loadCalendlyWidget() {
+  if (window.Calendly?.initPopupWidget) return Promise.resolve(window.Calendly);
+  if (calendlyWidgetPromise) return calendlyWidgetPromise;
 
-  const requiresDetails = locationSelect.value === 'Partner’s home' || locationSelect.value === 'Field of choice';
-  locationDetailsField.hidden = !requiresDetails;
-  locationDetailsInput.required = requiresDetails;
-  locationDetailsInput.autocomplete = locationSelect.value === 'Partner’s home' ? 'street-address' : 'off';
-}
-
-if (locationSelect) {
-  locationSelect.addEventListener('change', updateLocationDetails);
-}
-
-if (bookingForm) {
-  bookingForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    if (!bookingForm.reportValidity()) return;
-
-    const data = new FormData(bookingForm);
-    const location = data.get('locationDetails')
-      ? `${data.get('location')} — ${data.get('locationDetails')}`
-      : data.get('location');
-    const details = [
-      'Training session request from an existing partner',
-      `Parent/guardian: ${data.get('name')}`,
-      `Email: ${data.get('email')}`,
-      `Session type: ${data.get('sessionType')}`,
-      `Preferred date: ${data.get('date')}`,
-      `Preferred time: ${data.get('time')}`,
-      `Preferred location: ${location}`,
-      `Coordination notes: ${data.get('notes') || 'None provided'}`,
-      '',
-      'Please reply to confirm availability or suggest another date or time.'
-    ].join('\n');
-    const subject = encodeURIComponent('Thetis partner training session request');
-    const body = encodeURIComponent(details);
-    const status = document.querySelector('#partner-form-status');
-
-    if (status) {
-      status.textContent = 'Your email app should open with the request. The session is not booked until our team confirms it.';
+  calendlyWidgetPromise = new Promise((resolve, reject) => {
+    if (!document.querySelector('[data-calendly-widget-stylesheet]')) {
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = calendlyStyleUrl;
+      stylesheet.dataset.calendlyWidgetStylesheet = '';
+      document.head.append(stylesheet);
     }
 
-    window.location.href = `mailto:thetisoldnorth@gmail.com?subject=${subject}&body=${body}`;
+    const script = document.createElement('script');
+    script.src = calendlyScriptUrl;
+    script.async = true;
+
+    const loadTimer = window.setTimeout(() => {
+      calendlyWidgetPromise = undefined;
+      reject(new Error('Calendly took too long to load.'));
+    }, 15000);
+
+    script.onload = () => {
+      window.clearTimeout(loadTimer);
+      if (window.Calendly?.initPopupWidget) {
+        resolve(window.Calendly);
+      } else {
+        calendlyWidgetPromise = undefined;
+        reject(new Error('Calendly loaded without its popup widget.'));
+      }
+    };
+
+    script.onerror = () => {
+      window.clearTimeout(loadTimer);
+      calendlyWidgetPromise = undefined;
+      reject(new Error('Calendly could not be loaded.'));
+    };
+
+    document.head.append(script);
+  });
+
+  return calendlyWidgetPromise;
+}
+
+function showBookingStatus(button, message) {
+  const status = button.closest('.appointment-card').querySelector('.calendly-status');
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+const bookingButtons = document.querySelectorAll('[data-calendly-booking]');
+
+bookingButtons.forEach((button) => {
+  const bookingUrl = button.dataset.calendlyBooking;
+  if (!isCalendlyUrl(bookingUrl)) {
+    showBookingStatus(button, 'This scheduling link is invalid. Please use the direct booking link below.');
+    return;
+  }
+
+  button.addEventListener('click', () => {
+    if (!window.Calendly?.initPopupWidget) {
+      showBookingStatus(button, 'The booking calendar is still loading. You can book directly using the link below, or try this button again shortly.');
+      return;
+    }
+
+    try {
+      window.Calendly.initPopupWidget({ url: bookingUrl });
+      showBookingStatus(button, '');
+    } catch (error) {
+      showBookingStatus(button, 'The popup could not be opened. You can book directly using the link below.');
+      console.error('Unable to open the Calendly booking popup.', error);
+    }
+  });
+});
+
+if (bookingButtons.length) {
+  loadCalendlyWidget().catch((error) => {
+    bookingButtons.forEach((button) => {
+      showBookingStatus(button, 'The booking popup could not be loaded. You can book directly using the link below.');
+    });
+    console.error(error);
   });
 }

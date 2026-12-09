@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07131d">
-  <meta name="description" content="Schedule a Thetis training session as an existing partner. Choose a preferred date, time, session type, and location.">
-  <title>Partner Training | Thetis by Old North</title>
+  <meta name="description" content="Book a complimentary introductory meeting or schedule your next Thetis training session.">
+  <title>Appointments | Thetis by Old North</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/partner-scheduling.css">
+  <link rel="stylesheet" href="css/appointments.css">
   <script src="js/partner-scheduling.js" defer></script>
 </head>
 <body class="partner-page">
@@ -25,89 +26,54 @@
   </header>
 
   <main id="main">
-    <section class="partner-booking">
-      <div class="partner-booking__intro">
-        <p class="eyebrow">For current partners</p>
-        <h1>Let’s find a time<br>that works for <em>you.</em></h1>
-        <p>Request a training session that fits your family’s schedule and location. Choose one-on-one practice or a group session, then share a preferred date and time.</p>
-        <div class="partner-booking__note">
-          <span class="partner-booking__note-mark" aria-hidden="true">T</span>
-          <p><strong>Your preferred slot is a request, not a confirmed booking.</strong><br>Our team will follow up by email to confirm availability and finalize the session.</p>
+    <section class="appointments section-dark" id="partners" data-appointments>
+      <div class="appointments__inner">
+        <header class="appointments__heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> APPOINTMENTS</p>
+          <h1>Every journey begins somewhere.<br><em>Let’s take the next step.</em></h1>
+          <p>Choose the option that best describes your relationship with Thetis.</p>
+        </header>
+        <div class="appointment-cards">
+          <article class="appointment-card">
+            <div class="appointment-card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M12 16a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M3.5 26v-2a8.5 8.5 0 0 1 14.7-5.8M23 13v10m-5-5h10"/><path d="M21 5.5a5 5 0 0 1 0 9"/></svg></div>
+            <p class="appointment-card__eyebrow">A warm welcome</p>
+            <h2>NEW PARENTS &amp; GUARDIANS</h2>
+            <h3>First time with Thetis?</h3>
+            <p class="appointment-card__description">We would love to meet you, understand your child’s needs and explore how we can support their development.</p>
+            <ul class="appointment-benefits">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20M17 8h4m-2-2v4"/></svg>Meet your coaching team.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 9h8m-8 4h5"/><path d="m15.5 16 1.5 1.5 3-3"/></svg>Discuss your child’s goals.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5a13 13 0 0 1 0 17M12 3.5a13 13 0 0 0 0 17"/></svg>Discover our services.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10Z"/></svg>No commitment required.</li>
+            </ul>
+            <p class="appointment-card__duration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30-minute complimentary consultation</p>
+            <button class="button button-gold appointment-card__cta" type="button" data-calendly-booking="https://calendly.com/thetisoldnorth/30min">Schedule an introduction <span aria-hidden="true">→</span></button>
+            <p class="appointment-card__hint calendly-status" role="status" aria-live="polite" hidden></p>
+            <a class="appointment-card__hint appointment-card__fallback" href="https://calendly.com/thetisoldnorth/30min" target="_blank" rel="noopener noreferrer">Book directly on Calendly</a>
+          </article>
+          <article class="appointment-card">
+            <div class="appointment-card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M10 3.5v5M22 3.5v5M4 12h24"/><path d="m11 20 3.2 3.2L21.5 16"/></svg></div>
+            <p class="appointment-card__eyebrow">Keep growing together</p>
+            <h2>EXISTING PARTNERS</h2>
+            <h3>Already part of Thetis?</h3>
+            <p class="appointment-card__description">Welcome back. Continue your child’s development journey by scheduling your next training session.</p>
+            <ul class="appointment-benefits">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4zM8 3v6m8-6v6M4 10h16"/><path d="M8 14h3m2 0h3m-8 3h3"/></svg>Select an available session time.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg>Confirm your training details.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2M4 4l3 3"/></svg>View real-time availability.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8m-8 4h8"/><path d="m8 16 2 2 5-5"/></svg>Receive booking confirmation.</li>
+            </ul>
+            <p class="appointment-card__duration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60-minute training session</p>
+            <button class="button button-gold appointment-card__cta" type="button" data-calendly-booking="https://calendly.com/thetisoldnorth/thetis-training-session">Book a training session <span aria-hidden="true">→</span></button>
+            <p class="appointment-card__hint calendly-status" role="status" aria-live="polite" hidden></p>
+            <a class="appointment-card__hint appointment-card__fallback" href="https://calendly.com/thetisoldnorth/thetis-training-session" target="_blank" rel="noopener noreferrer">Book directly on Calendly</a>
+          </article>
         </div>
+
       </div>
-
-      <section class="partner-form-panel" aria-labelledby="partner-form-title">
-        <h2 id="partner-form-title">Request a session</h2>
-        <form id="partner-booking-form">
-          <div class="partner-field">
-            <label for="partner-name">Parent or guardian name <span aria-hidden="true">*</span></label>
-            <input id="partner-name" name="name" autocomplete="name" maxlength="100" placeholder="Your name" required>
-          </div>
-
-          <div class="partner-field">
-            <label for="partner-email">Email address <span aria-hidden="true">*</span></label>
-            <input id="partner-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-          </div>
-
-          <fieldset class="partner-field partner-fieldset">
-            <legend>Session type <span aria-hidden="true">*</span></legend>
-            <label class="partner-choice"><input type="radio" name="sessionType" value="One-on-one practice" required><span><strong>One-on-one</strong><small>Individual coaching and practice</small></span></label>
-            <label class="partner-choice"><input type="radio" name="sessionType" value="Group session"><span><strong>Group session</strong><small>Practice with a group of participants</small></span></label>
-          </fieldset>
-
-          <div class="partner-schedule-fields">
-            <div class="partner-field">
-              <label for="session-date">Preferred date <span aria-hidden="true">*</span></label>
-              <input id="session-date" name="date" type="date" required>
-            </div>
-            <div class="partner-field">
-              <label for="session-time">Preferred time <span aria-hidden="true">*</span></label>
-              <select id="session-time" name="time" required>
-                <option value="">Choose a time</option>
-                <option>8:00 AM</option>
-                <option>9:30 AM</option>
-                <option>11:00 AM</option>
-                <option>12:30 PM</option>
-                <option>2:00 PM</option>
-                <option>3:30 PM</option>
-                <option>5:00 PM</option>
-                <option>6:30 PM</option>
-              </select>
-            </div>
-          </div>
-          <p class="partner-field-hint">Select your preferred date and time. The team will confirm the slot or offer alternatives.</p>
-
-          <div class="partner-field">
-            <label for="session-location">Preferred location <span aria-hidden="true">*</span></label>
-            <select id="session-location" name="location" required>
-              <option value="">Choose a location</option>
-              <option value="Fred Fletcher Park, 820 Clay St, Raleigh, NC 27605">Fred Fletcher Park — 820 Clay St, Raleigh, NC 27605</option>
-              <option value="Partner’s home">Partner’s home</option>
-              <option value="Field of choice">Field of choice</option>
-            </select>
-          </div>
-
-          <div class="partner-field" id="location-details-field" hidden>
-            <label for="location-details">Preferred address or field name <span aria-hidden="true">*</span></label>
-            <input id="location-details" name="locationDetails" maxlength="200" autocomplete="street-address" placeholder="Enter the address or field name">
-            <small>Only share the location details needed to coordinate your session.</small>
-          </div>
-
-          <div class="partner-field">
-            <label for="session-notes">Anything else we should know? <span class="partner-optional">(optional)</span></label>
-            <textarea id="session-notes" name="notes" rows="4" maxlength="1000" placeholder="Share scheduling preferences or other coordination notes. Please do not include sensitive information about children."></textarea>
-          </div>
-
-          <button class="button button-gold partner-submit" type="submit">Prepare session request <span aria-hidden="true">→</span></button>
-          <p id="partner-form-status" class="partner-form-status" role="status" aria-live="polite"></p>
-          <p class="partner-form-disclosure">This page prepares an email request; it does not reserve a slot or store information. Your session is scheduled only after the Thetis team confirms it with you.</p>
-        </form>
-      </section>
     </section>
   </main>
 
-  <footer class="partner-footer">
-    <div class="container"><a href="index.html">← Back to Thetis by Old North</a><p>More than a game. A brighter generation.</p></div>
-  </footer>
+  <footer class="partner-footer"><div class="container"><a href="index.html">← Back to Thetis by Old North</a><p>More than a game. A brighter generation.</p></div></footer>
 </body>
 </html>

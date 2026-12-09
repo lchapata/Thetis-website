@@ -7,23 +7,24 @@ A responsive, static website for Thetis, a North Carolina youth soccer developme
 ```text
 .
 ├── index.html               # Main site content and page structure
-├── partners.html            # Existing-partner session request page
+├── partners.html            # Dedicated appointment page for new and existing families
 ├── css/
 │   ├── styles.css           # Main site design system
-│   └── partner-scheduling.css # Partner booking page styles
+│   ├── appointments.css     # Shared appointment cards
+│   └── partner-scheduling.css # Dedicated appointment page styles
 ├── js/
-│   ├── main.js              # Main site navigation and form behavior
-│   └── partner-scheduling.js # Session request interactions
+│   ├── main.js              # Main site navigation and interest form behavior
+│   └── partner-scheduling.js # Shared Calendly scheduling interactions
 ├── official-logo.png        # Brand logo
 ├── preview-*.jpg            # Site photography
 └── team-*.png               # Team photography
 ```
 
-## Partner session requests
+## Appointments and Calendly setup
 
-Existing partners can visit `partners.html` to request a one-on-one or group practice session. They can provide a preferred date, time, and location: Fred Fletcher Park (820 Clay St, Raleigh, NC 27605), their home, or a field of their choice.
+The homepage Appointments section and `partners.html` use Calendly's popup booking widget for both appointment types. New parents can schedule a 30-minute introduction at `https://calendly.com/thetisoldnorth/30min`; existing partners can book a 60-minute training session at `https://calendly.com/thetisoldnorth/thetis-training-session`. Calendly provides live availability and handles booking details and confirmations.
 
-The static page prepares an email request to `thetisoldnorth@gmail.com`; it does not check live availability or reserve a slot. The Thetis team must confirm the appointment by email. A backend calendar/booking integration would be needed to display real-time availability and prevent conflicts.
+Each card also shows a direct Calendly link as a fallback if the popup is unavailable. Calendly event settings control meeting locations, invitee questions, and the details collected during booking.
 
 ## Team events
 
